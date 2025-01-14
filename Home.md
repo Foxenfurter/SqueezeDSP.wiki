@@ -5,3 +5,55 @@ Installation - the plugin is available from the 3rd party plugins list. Select i
 The plugin is setup on a per player basis and is available on the extras menu. I have tested the plugin on several hardware setups and with multiple file sources and radio stations - however I can't be sure it will work on your setup.
 
 Trouble-shooting
+If you hear audio and the clipping "leds" are lighting up then the plugin is in the chain - there may be some specific issues which we can look at later.
+
+Tracks skipping
+You may be able to play flac but not mp3 for example. This is indicative of a file type mapping issue. In this situation I recommend installing the C-3P0 plugin, then go to settings and disable the plugin for the player (unless you are using it for a specific player, disable it for all). The other tabs still work - the most useful is the last executed command tab as this shows you the conversion path actually being used. For example my development install looks like this
+
+`Profile:`
+
+
+`flc-flc-*-d8:43:ae:4d:e8:a6`
+``
+``
+`Command:`
+``
+`'
+`[flac] -dcs --totally-silent $START$ $END$ -- $FILE$ | [SqueezeDSP] --id="d8:43:ae:4d:e8:a6" --wav=true --wavo=true --d=24| [flac] -cs -0 --totally-silent -`
+``
+``
+`Tokenized command:`
+``
+
+`"C:\Program Files\Lyrion\server\Bin\MSWin32-x64-multi-thread\flac.exe" -dcs --totally-silent -- - | "C:\ProgramData\Squeezebox\Cache\InstalledPlugins\Plugins\SqueezeDSP\Bin\SqueezeDSP.exe" --id="d8:43:ae:4d:e8:a6" --wav=true --wavo=true --d=24| "C:\Program Files\Lyrion\server\Bin\MSWin32-x64-multi-thread\flac.exe" -cs -0 --totally-silent -`
+``
+
+As you can see SqueezeDSP is in the command path.
+
+If you don't see this, it is possible that the setup hasn't worked for this player/file type. You can check the details in Settings -> File Types. At this point you may want to post a question.
+
+SqueezeDSP log
+The log file is in the same folder as the main server log. This can be found under Settings -> Information next to the heading Lyrion Server Log File (Formerly Logitech Media server). For example on my windows pc the log file is in C:\ProgramData\Squeezebox\Logs and is called squeezedsp.log
+A normal entry will look similar to this
+`2025-01-14 13:01:34.606195 d8:43:ae:4d:e8:a6 16/44100 PCM => 24/44100 PCM TRIANGULAR, preamp -0.1 db, internal gain -14.1 dB`
+`2025-01-14 13:06:09.734045 d8:43:ae:4d:e8:a6 End of input (stream) at 13579254.`
+`2025-01-14 13:06:09.738577 d8:43:ae:4d:e8:a6 Write DSPUtil.FastConvolver.d8_43_ae_4d_e8_a6.tail (23048)`
+`2025-01-14 13:06:09.740873 d8:43:ae:4d:e8:a6 13579254 samples, 275170.231 ms (36.0816 init), 1.119 * realtime, peak -0.6831 dBfs`
+
+The "tail" write only occurs if you are using a convolver wav file. 
+
+You may also see an entry like this
+2025-01-14 13:16:00.353673 d8:43:ae:4d:e8:a6 CLIPPING+
+
+In this scenario everything is working, except the gain may be a bit high. Don't worry about an isolated clip only if it is occurring multiple times for each track played.
+
+The SqueezeDSP setup script and calls to the SqueezeDSP convolver are logged in the main Lyrion Server log and can be searched for using SqueezeDSP as a key-word. By default I am only logging errors here so anything reported is likely to be problematic. 
+
+
+
+
+
+
+
+ 
+
