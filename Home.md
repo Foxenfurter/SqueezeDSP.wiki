@@ -1,13 +1,14 @@
 Welcome to the SqueezeDSP wiki!
 
-Installation - the plugin is available from the 3rd party plugins list. Select it and apply, the plugin is quite big hence takes a few seconds to download.
+# Installation
+the plugin is available from the 3rd party plugins list. Select it and apply, the plugin is quite big hence takes a few seconds to download.
 
 The plugin is setup on a per player basis and is available on the extras menu. I have tested the plugin on several hardware setups and with multiple file sources and radio stations - however I can't be sure it will work on your setup.
 
-Trouble-shooting
+# Trouble-shooting tips
 If you hear audio and the clipping "leds" are lighting up then the plugin is in the chain - there may be some specific issues which we can look at later.
 
-Tracks skipping
+## Tracks skipping
 You may be able to play flac but not mp3 for example. This is indicative of a file type mapping issue. In this situation I recommend installing the C-3P0 plugin, then go to settings and disable the plugin for the player (unless you are using it for a specific player, disable it for all). The other tabs still work - the most useful is the last executed command tab as this shows you the conversion path actually being used. For example my development install looks like this
 
 `Profile:`
@@ -32,7 +33,7 @@ As you can see SqueezeDSP is in the command path.
 
 If you don't see this, it is possible that the setup hasn't worked for this player/file type. You can check the details in Settings -> File Types. At this point you may want to post a question.
 
-SqueezeDSP log
+## SqueezeDSP log
 The log file is in the same folder as the main server log. This can be found under Settings -> Information next to the heading Lyrion Server Log File (Formerly Logitech Media server). For example on my windows pc the log file is in C:\ProgramData\Squeezebox\Logs and is called squeezedsp.log
 A normal entry will look similar to this
 `2025-01-14 13:01:34.606195 d8:43:ae:4d:e8:a6 16/44100 PCM => 24/44100 PCM TRIANGULAR, preamp -0.1 db, internal gain -14.1 dB`
@@ -47,6 +48,7 @@ You may also see an entry like this
 
 In this scenario everything is working, except the gain may be a bit high. Don't worry about an isolated clip only if it is occurring multiple times for each track played.
 
+## Lyrion Server Log
 The SqueezeDSP setup script and calls to the SqueezeDSP convolver are logged in the main Lyrion Server log and can be searched for using SqueezeDSP as a key-word. By default I am only logging errors here so anything reported is likely to be problematic. 
 
 
