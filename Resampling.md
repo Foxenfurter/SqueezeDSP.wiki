@@ -1,0 +1,1 @@
+SqueezeDSP has a built in resampler which is used for matching the sample rate of the supplied FIR filter wav file to that of the incoming stream. The filter is resampled and then Normalized. I have attempted to tune these settings as the output is not always predictable based on the input.
