@@ -43,3 +43,10 @@ I have been asked whether it is possible to take over replay gain duties and ens
 It may be possible to read in the track gain via the client and adjust then use this as the basis of changing the amount of gain that the convolution applies. I am not sure whether it is desirable to build this feature into the DSP processor itself though seems like poor design. Get your replay gain settings right. Tweak the gain in the settings.
 
 It may be preferable to tweak the gain based upon the levels of the last tracks output - I think it would make sense to do this on the UI. Have an option to monitor and adjust gain read in the levels and calculate a new gain setting based on previous levels. Write these to the convolver gain (i.e. Hidden settings) so the user still keeps control of the volume through the preamp.
+
+# Android
+## Background
+It is possible (who knew) to run LMS on Android, but at the moment DSP does not work.
+
+##
+The difficulty is testing, because I really need to test on 64 bit arm android, which is tricky to do. I will also need to ensure that the binary is built for the right OS/Architecture and that this is detected in the script.
