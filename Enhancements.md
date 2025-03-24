@@ -11,9 +11,32 @@ So in the Golang processor. I need to add a raw PCM reader and ensure that go-ch
 
 ### Implementation
 Transcoder settings will look similar to this
-flc flc * d8:43:ae:4d:e8:a6
-	# IFT:{START=--skip=%t}U:{END=--until=%v}
-  [flac] -dcs --force-raw-format --endian=big --sign=signed  $START$ $END$ -- $FILE$ | [SqueezeDSP] --id="d8:43:ae:4d:e8:a6" --wav=false --be=true --r=$SAMPLERATE$ --b=$SAMPLESIZE$ --c=$CHANNELS$  --wavo=true --d=24 |  [flac] -cs -0 --totally-silent -	
+`flc flc * d8:43:ae:4d:e8:a6`
+	`# IFT:{START=--skip=%t}U:{END=--until=%v}`
+  `[flac] -dcs --force-raw-format --endian=big --sign=signed  $START$ $END$ -- $FILE$ | [SqueezeDSP] --id="d8:43:ae:4d:e8:a6" --wav=false --be=true --r=$SAMPLERATE$ --b=$SAMPLESIZE$ --c=$CHANNELS$  --wavo=true --d=24 |  [flac] -cs -0 --totally-silent -	`
+
+I have tried several variations of reading in a raw stream output by flac
+`flc flc * d8:43:ae:4d:e8:a6`
+	`# FRI`
+	`[sox] -t flac $FILE$ -t raw -B -b $SAMPLESIZE$ -e signed-integer - | [SqueezeDSP] --clientid="d8:43:ae:4d:e8:a6" --samplerate=$SAMPLERATE$ --be=true --bitsin=$SAMPLESIZE$ --channels=$CHANNELS$ --formatin=PCM --formatout=PCM --bitsout=24 | [sox] -t raw -r $SAMPLERATE$ -e signed -b 24 -c $CHANNELS$ -L - -t flac  -C 0 -`
+
+Problem encountered - stream terminates early
+
+`flc flc * d8:43:ae:4d:e8:a6`
+	`# FRIT:{START=--skip=%t}U:{END=--until=%v}`
+	`[flac] -dcs --force-raw-format --endian=big --sign=signed $START$ $END$ -- $FILE$ | [SqueezeDSP] --clientid="d8:43:ae:4d:e8:a6" --samplerate=$SAMPLERATE$ --be=true --bitsin=$SAMPLESIZE$ --channels=$CHANNELS$ --formatin=PCM --formatout=PCM --bitsout=24 | [sox] -t raw -r $SAMPLERATE$ -e signed -b 24 -c $CHANNELS$ -L - -t flac  -C 0 -`
+
+again stream terminates early
+
+`flc flc * d8:43:ae:4d:e8:a6`
+	`# IFT:{START=--skip=%t}U:{END=--until=%v}`
+	`[flac] -dcs --force-raw-format --endian=big --sign=signed $START$ $END$ -- $FILE$ | [SqueezeDSP] --clientid="d8:43:ae:4d:e8:a6" --samplerate=$SAMPLERATE$ --be=true --bitsin=$SAMPLESIZE$ --channels=$CHANNELS$ --formatin=PCM --formatout=WAV --bitsout=24 | [flac] -cs -0 --totally-silent -`
+
+again stream terminates early
+
+
+
+
 
 
 # Complexity of Saving Settings
