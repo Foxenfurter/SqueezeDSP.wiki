@@ -10,12 +10,14 @@ I don't think it is worth investing time in addressing this in the C# Processor,
 So in the Golang processor. I need to add a raw PCM reader and ensure that go-channel processing handles an abrupt end of stream gracefully.
 
 ### Implementation
-Transcoder settings will look similar to this
+Transcoder settings will look similar to this:
+
 `flc flc * d8:43:ae:4d:e8:a6`
 	`# IFT:{START=--skip=%t}U:{END=--until=%v}`
   `[flac] -dcs --force-raw-format --endian=big --sign=signed  $START$ $END$ -- $FILE$ | [SqueezeDSP] --id="d8:43:ae:4d:e8:a6" --wav=false --be=true --r=$SAMPLERATE$ --b=$SAMPLESIZE$ --c=$CHANNELS$  --wavo=true --d=24 |  [flac] -cs -0 --totally-silent -	`
 
-I have tried several variations of reading in a raw stream output by flac
+I have tried several variations of reading in a raw stream output by flac:
+
 `flc flc * d8:43:ae:4d:e8:a6`
 	`# FRI`
 	`[sox] -t flac $FILE$ -t raw -B -b $SAMPLESIZE$ -e signed-integer - | [SqueezeDSP] --clientid="d8:43:ae:4d:e8:a6" --samplerate=$SAMPLERATE$ --be=true --bitsin=$SAMPLESIZE$ --channels=$CHANNELS$ --formatin=PCM --formatout=PCM --bitsout=24 | [sox] -t raw -r $SAMPLERATE$ -e signed -b 24 -c $CHANNELS$ -L - -t flac  -C 0 -`
