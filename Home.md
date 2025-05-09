@@ -8,6 +8,9 @@ The plugin is setup on a per player basis and is available on the extras menu. I
 # Trouble-shooting tips
 If you hear audio and the clipping "leds" are lighting up then the plugin is in the chain - there may be some specific issues which we can look at later.
 
+## File Types
+When the plugin is installed it is likely that you will need to amend the file types on the Advanced Settings Menu. This is because the transcoder settings need to be changed for SqueezeDSP to work. The first setting to change is the checkbox  Prefer native format (decoding on the player) whenever possible. This should be set off otherwise formats like flac will bypass DSP. Most of the other settings are amended when SqueezeDSP is installed, but if for example you add spotify after installing SqueezeDSP the setting change will be overridden. Sometimes re-installing SqueezeDSP or restarting the server fixes these issues (re-installing is generally more reliable). If a format really will not play, check to see if any other outputs are enabled and disable them and then retry. If that fails ask for help.
+
 ## Tracks skipping
 You may be able to play flac but not mp3 for example. This is indicative of a file type mapping issue. In this situation I recommend installing the C-3P0 plugin, then go to settings and disable the plugin for the player (unless you are using it for a specific player, disable it for all). The other tabs still work - the most useful is the last executed command tab as this shows you the conversion path actually being used. For example my development install looks like this
 
