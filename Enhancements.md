@@ -1,4 +1,7 @@
 # Skipping Remote Flac Streams Qobuz, Tidal Deezer etc
+## Status
+This feature is now in production code
+
 ## Background
 The number one issue people dislike is that streams of flac from major music services cannot be restarted from pause and instead processing moves to the next track. The same is true if the track position is changed by clicking on the progress bar. Whereas the native transcoder does not do this.
 
@@ -37,11 +40,10 @@ again stream terminates early
 again stream terminates early
 
 
-
-
-
-
 # Complexity of Saving Settings
+## Status
+This feature is available in release 0.1.30 and above 
+
 ## Background
 The original Inguz DSP was built to integrate into the displays of touch etc and this meant a slightly clunky real-time interface. This interface has been replicated onto the web page, where every setting change no matter how small is immediately sent to the server and as confirmation the whole set of settings is reloaded back to the Web UI. At the same time the DSP engine attempts to reload these settings, but because the processor runs ahead of real-time it does not apply the settings in real time. So the process of managing settings is overly complex based on Use-Cases that don't work. Also setting logic is required in 3 places, on the Web UI when building and reacting to controls, on the server when setting values sent through from the Web UI and on the Processor to read and action the Settings.
 
@@ -49,6 +51,9 @@ The original Inguz DSP was built to integrate into the displays of touch etc and
 Settings will be built on the WebUI and sent through to the server as a single JSON object. The server will simply save these values to the settings file. Adjusting a setting on the WebUI will result in a change to the settings data structure held in the controls.js (javascript library). The user will need to press an apply button for these settings to be saved to the server. This should reduce the chattiness of process. I have yet to decide whether to reload the settings or simply return success / failure. Probably the Latter.
 
 # Dynamic Application of New Settings
+## Status
+This feature is available in release 0.1.30 and above 
+
 ## Background
 At the moment it is not possible to reliably make a change to the settings and hear that change take effect on the audio in near real-time. This is because the settings changes are detected in the DSP processor and reloaded with at least 2 limitations
 1. Processing does not occur in real-time but instead as fast as the Processor can manage, hence the Processor may have processed significantly more of the current song than the user has listened to (or even all of it) meaning that there is a large delay before the changes take effect
@@ -60,6 +65,9 @@ If I can get pausing and restarting to work across all significant sources, and 
 I will need to confirm that Pausing and Restarting the player is as simple as issuing 2 commands (it may be much more tricky than this)
 
 # Replay Gain
+## Status
+This feature is still under consideration
+
 ## Background
 When applying PEQ filters and any other convolution it is necessary to reduce the Gain of the audio and this can sometimes be over aggressive.
 I have been asked whether it is possible to take over replay gain duties and ensure that quiet tracks are not over quietened. If that make sense
