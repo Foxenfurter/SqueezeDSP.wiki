@@ -1,7 +1,4 @@
-# Changes
-[v0.1.30](https://github.com/Foxenfurter/SqueezeDSP/releases/tag/v0.1.30) [Latest](https://github.com/Foxenfurter/SqueezeDSP/releases/latest)
-
-Features as at 0.1.30  
+# Features as at 0.1.30  
 * Basic filters for gain, balance, width, delay (one channel) and a loudness control ( boosts extremes based off listening levels following equal loudness curves)
 * Room Correction filter using a wav file
 * PEQ filters for Peak, low pass, highpass, highshelf and low shelf.
@@ -17,4 +14,8 @@ Features as at 0.1.30
 * Changes are applied directly to the streams ( radio stations and wma are not supported, and the stream will need to be restarted)
 * User Interface simplified and aligned with current design standards
 * Old settings formats are converted automatically on load and will continue to work
+
+# Screenshot
+<img width="1979" height="1738" alt="image" src="https://github.com/user-attachments/assets/a74d6c1c-70a2-4534-b4fb-ed7ad7d9527d" />
+
 
