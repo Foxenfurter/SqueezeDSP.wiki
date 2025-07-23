@@ -6,7 +6,8 @@ the plugin is available from the 3rd party plugins list. Select it and apply, th
 The plugin is setup on a per player basis and is available on the extras menu. I have tested the plugin on several hardware setups and with multiple file sources and radio stations - however I can't be sure it will work on your setup.
 
 # Current Use
-
+Quick instructions for using the SqueezeDSP
+https://github.com/Foxenfurter/SqueezeDSP/wiki/SqueezeDSP-0.1.30
 
 # Trouble-shooting tips
 If you hear audio and the clipping "leds" are lighting up then the plugin is in the chain - there may be some specific issues which we can look at later.
