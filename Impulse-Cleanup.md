@@ -1,3 +1,9 @@
+# Automated Optimisation
+SqueezeDSP, trims the supplied impulse filter so that any levels that are -80 dB below peak at the start and end of the impulse filter will be removed, this means that there is no need to do this manually any more and that filter length will be optimised automatically.
+
+Resampling of filters is now done using sox using the highest quality settings, which means that filters of any sampling rate can be used as the conversion is near perfect.
+
+# Notes for reference
 When measuring your listening room and then creating a filter it is tempting to create the "best" impulse filter possible. Typically this means saving the impulse at a very high sampling rate and bit depth and as creating the longest filter that is possible.
 
 However it is not really necessary to go this far
