@@ -34,10 +34,10 @@
 </head>
 
 <body>
+
 Setting | Description
 -- | --
-DSP On/Of | Click the toggle button to enable/disable DS.
-
+DSP On/Of | Click th toggle button to enable/disable DS.
 Apply | The apply button should highlight amber when a change is made and will need to be pressed in order to apply the change to the DSP engine.
 Load Preset | Use the drop-down to select a preset and press the load button to load it. The preset will be applied immediately.
 Save Preset | Enter the name of a new preset or use an existing preset name and press save to save it for later re-use
@@ -61,4 +61,3 @@ REW or FIR Import | Use the file selector or drag and drop the REW txt file or F
 </body>
 
 </html>
-
