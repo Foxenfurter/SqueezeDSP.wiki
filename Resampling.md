@@ -1,3 +1,4 @@
+# Current Status
 SqueezeDSP now uses Sox Resampling as I found the secret sauce that unlocks the highest quality conversions, the notes below relate to bog-standard sox
 	args := []string{
 		filePath,
@@ -10,7 +11,7 @@ SqueezeDSP now uses Sox Resampling as I found the secret sauce that unlocks the 
 
 	cmd := exec.Command(myResampler.SOXPath, args...)
 
-
+# Previous approach
 SqueezeDSP has a built in resampler which is used for matching the sample rate of the supplied FIR filter wav file to that of the incoming stream. The filter is resampled and then Normalized. I have attempted to tune these settings as the output is not always predictable based on the input.
 
 The results show that it is better to downsample a FIR filter than upsample it. The expected impulse is shown in yellow, where a SoX conversion has been run this is in white
