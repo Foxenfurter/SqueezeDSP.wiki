@@ -16,6 +16,6 @@
 * Old settings formats are converted automatically on load and will continue to work
 
 # Screenshot
-<img width="1979" height="1738" alt="image" src="https://github.com/user-attachments/assets/a74d6c1c-70a2-4534-b4fb-ed7ad7d9527d" />
+<img width="1083" height="1694" alt="image" src="https://github.com/user-attachments/assets/68fcab33-7a2b-4272-af99-00bc6b2a7513" />
 
 
