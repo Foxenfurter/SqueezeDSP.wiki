@@ -32,16 +32,17 @@
 Setting | Description
 -- | --
 DSP On/Of | Click th toggle button to enable/disable DS.
+Reset | Zeros out all settings
 Apply | The apply button should highlight amber when a change is made and will need to be pressed in order to apply the change to the DSP engine.
 Load Preset | Use the drop-down to select a preset and press the load button to load it. The preset will be applied immediately.
 Save Preset | Enter the name of a new preset or use an existing preset name and press save to save it for later re-use
 NB the use of presets is optional and is there to create a backup of the current settings so that you may re-use them as the need arises. |  
   |  
-Load Fir File | The selected FIR file will be used as the room correction filter, normally this will be a stereio wav file
-Levels | led indicatores showing gain of the last 10 tracks played. Colours indicate levels, with blue too low and red too high
-Reset | Zeros out all settings
+Load Fir File | The selected FIR file will be used as the room correction filter, normally this will be a stereo wav file
+Levels | led indicators showing gain of the last 10 tracks played. Colours indicate levels, with blue too low and red too high
+
 Preamp | set overall gain, used to reduce gain if clipping occurs
-Delay | Delays channel by specified amount in ms.
+Delay | Delays channel by specified amount in milliseconds (ms).
 Balance | Reduces gain of 1 channel by specified amount
 Width | applies formula that emphasises gain of L and Right channels for positive values or centre for negative
 Loudness | Toggle on and an equal loudness curve will be applied to compensate for low level listening.
