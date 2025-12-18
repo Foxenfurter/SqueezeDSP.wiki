@@ -40,7 +40,6 @@ NB the use of presets is optional and is there to create a backup of the current
   |  
 Load Fir File | The selected FIR file will be used as the room correction filter, normally this will be a stereo wav file
 Levels | led indicators showing gain of the last 10 tracks played. Colours indicate levels, with blue too low and red too high
-
 Preamp | set overall gain, used to reduce gain if clipping occurs
 Delay | Delays channel by specified amount in milliseconds (ms).
 Balance | Reduces gain of 1 channel by specified amount
