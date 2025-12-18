@@ -7,7 +7,7 @@ The plugin is setup on a per player basis and is available on the extras menu. I
 
 # Current Use
 Quick instructions for using the SqueezeDSP
-https://github.com/Foxenfurter/SqueezeDSP/wiki/SqueezeDSP-0.1.30
+https://github.com/Foxenfurter/SqueezeDSP/wiki/SqueezeDSP-0.1.4x
 
 # Trouble-shooting tips
 If you hear audio and the clipping "leds" are lighting up then the plugin is in the chain - there may be some specific issues which we can look at later.
