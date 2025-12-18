@@ -15,8 +15,11 @@
 * User Interface simplified and aligned with current design standards
 * Old settings formats are converted automatically on load and will continue to work
 
-# Screenshot
-<img width="1083" height="1694" alt="image" src="https://github.com/user-attachments/assets/8fd91caf-c22f-42c2-b5d4-2ee68368a269" />
+# Screenshots
+<img width="771" height="1160" alt="image" src="https://github.com/user-attachments/assets/945dfe1d-ae28-42dd-bbfd-25103fec1b9d" />
+
+<img width="797" height="865" alt="image" src="https://github.com/user-attachments/assets/b620a48c-1a89-415a-a194-8fc76733cc75" />
+
 
 # Quick Start Guide
 <html>
