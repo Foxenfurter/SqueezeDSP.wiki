@@ -9,15 +9,15 @@ When a track starts, the impulse file is resampled using SoX to match the incomi
 - A 44.1kHz stream uses a 44.1kHz impulse
 - A 96kHz stream uses a 96kHz impulse
 
-The resampled version is **cached**, so subsequent tracks at the same sample rate start faster. A delay on the very first play of a new track is normal behaviour.
+The resampled version is then cleaned ( starting and ending silence is removed and then  **cached**, so subsequent tracks at the same sample rate start faster. A short delay on the very first play of a new track in a new playlist is normal behaviour. But is almost undetectable except at 192k sampling rate
 
 **Typical first-play startup times:**
 
-| Hardware | Approximate delay (700kB impulse) |
+| Hardware | Approximate delay (70kB impulse) |
 |---|---|
-| Pi 3B | ~30 seconds |
-| Celeron N3450 | ~10 seconds |
-| Modern PC | 1–3 seconds |
+| Pi 3B | ~0.50 seconds |
+| Celeron N3450 | ~0.30 seconds |
+| Modern PC | ~0.1 seconds |
 
 ### Impulse Normalisation
 
@@ -53,11 +53,9 @@ Impulse files can be loaded in two ways:
 ## Room Correction Workflow (REW)
 
 1. Measure your room using REW
-2. Export the correction filter as a WAV file (24-bit recommended)
+2. Export the correction filter as a stereo WAV file (24-bit recommended)
 3. Load it into SqueezeDSP via the FIR file selector
-4. Reduce Preamp by 14–18dB as a starting point
+4. Reduce Preamp by -2dB as a starting point
 5. Play a track and check the clipping indicator — adjust Preamp until clipping stops
 
-## Windows — Long Filter Limitation
 
-On Windows, FIR filters longer than approximately **0.5 seconds** can cause tracks to be cut off. This happens because the Lyrion Socketwrapper has a timeout that fires approximately 2 seconds after the audio stream ends, before DSP processing has completed on a long impulse. This is a known issue being tracked with the Lyrion core team. If you are affected, try using a shorter impulse file.
