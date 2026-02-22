@@ -17,9 +17,10 @@
 ---
 
 Version 0.1.50 Changes
-New help button takes you to the wiki pages
-New Clear Log button clears the logs and the leds
-New Donate Button - well I am too ashamed to ask.
+
+* New help button takes you to the wiki pages
+* New Clear Log button clears the logs and the leds
+* New Donate Button - well I am too ashamed to ask.
 
 ---
 
