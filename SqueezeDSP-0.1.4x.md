@@ -14,6 +14,15 @@
 * Changes are applied directly to the streams ( radio stations and wma are not supported, and the stream will need to be restarted)
 * User Interface simplified and aligned with current design standards
 * Old settings formats are converted automatically on load and will continue to work
+---
+
+Version 0.1.50 Changes
+New help button takes you to the wiki pages
+New Clear Log button clears the logs and the leds
+New Donate Button - well I am too ashamed to ask.
+
+---
+
 
 # Screenshots
 <img width="771" height="1160" alt="image" src="https://github.com/user-attachments/assets/945dfe1d-ae28-42dd-bbfd-25103fec1b9d" />
