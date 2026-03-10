@@ -48,3 +48,22 @@ Users upgrading who use a **linear phase impulse** may notice a difference in ou
 
 > **Linear phase** = the impulse peak is delayed (not at the very start of the file)
 > **Minimum phase** = the impulse peak is at the very start of the file
+
+# Release Notes — v0.1.50 0.1.51
+
+## Under the hood
+An enhancement to the foxFFT library gives a further significant boost to performance up to 80% faster, output is unchanged
+large code cleanup focussed on standardising buffer sizes based of a new library call - buffers are based of ProcessingMode (streaming or realtime) and sample rate. This means that the buffers for the Decoder and Convolver will be sized similarly and it is easy to see where they are set
+Multiple changes to make code maintenance simpler
+
+## New Installs/Players
+* Default mode is bypass so if a new player with no setup is played it will work in bypass even if there is no configuration setup
+* If the player is loaded into the UI it will create an initial configuration also setup to work in bypass mode
+* If the player is activated default preamp, width, balance and delay filters will be created which have no audio effect. The player will no longer be in bypass mode but the sound will not be changed
+Any changes to these and other filter settings will then behave predictably
+
+## PEQ Graph
+Cleaned up code around graph refreshes so it runs a bit more quickly
+
+## New feature autoEQ headphone filter integration - experimental
+I have added a dropdown next to the REW import area which will search the autoEQ headphone filter database for any headphone you type in (requires 3 characters), just select it and then approve the import and it will be ready to use in the filters list.
