@@ -49,7 +49,7 @@ Users upgrading who use a **linear phase impulse** may notice a difference in ou
 > **Linear phase** = the impulse peak is delayed (not at the very start of the file)
 > **Minimum phase** = the impulse peak is at the very start of the file
 
-# Release Notes — v0.1.50 0.1.51
+# Release Notes — v0.1.51
 
 ## Under the hood
 An enhancement to the foxFFT library gives a further significant boost to performance up to 80% faster, output is unchanged
