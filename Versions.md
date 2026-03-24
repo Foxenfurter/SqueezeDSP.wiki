@@ -1,34 +1,34 @@
 
 # Release Notes — v0.1.60
-##ReplayGain
+## ReplayGain
 ReplayGain is now applied natively within the DSP engine at 64-bit floating point precision, giving significantly better quality than LMS's built-in integer-domain implementation. The engine retrieves track and album gain metadata directly from LMS via a custom JSONRPC handler before the first audio chunk arrives, adding no latency to playback.
 The gain resolution logic implements a smart mode that uses album gain when neighbouring tracks share the same album, falling back to track gain otherwise. Spotify tracks are handled separately with a configurable gain offset (default -4.0 dB) to align Spotify's -14 LUFS normalisation with ReplayGain-tagged libraries at -18 LUFS. A fixed fallback gain covers sources that provide no metadata.
 Native ReplayGain should be disabled in LMS player settings when this feature is enabled — a warning is displayed in the UI as a reminder.
 
-##Output Gain Optimisation
+## Output Gain Optimisation
 A new gain calculation framework replaces the previous approach, which was producing incorrect output levels ranging from clipping to significant under-level depending on filter type. The new formula uses a weighted average of the filter's FFT peak gain and RMS gain (weighted 2:4 in favour of FFT peak) as the normalisation reference, combined with the ReplayGain scalar. This naturally compensates for the broadband attenuation that room correction filters introduce without over-compensating on filters with significant boost regions. The Preamp control provides per-filter fine adjustment where needed.
 
-##Headphone Crossfeed
+## Headphone Crossfeed
 A biquad low-shelf crossfeed processor has been added with four presets — Light, Medium, Strong, and Bonkers — selectable from the Signal section. Crossfeed state is preserved across gapless track transitions via the DSP residuals cache.
 
-##FIR filter strength
+## FIR filter strength
 A sliding scale can be applied to the FIR filter to reduce its strength. Set it to zero and it is disabled.
 
-##Panel toggles
+## Panel toggles
 In order to address shortage of screen space toggles have been added so that panels can be hidden, these toggles are blue as they do not affect content and merely hide it.
 
-##Led meters
+## Led meters
 When repla-gain is enabled the leds will have different boundaries to reflect the fact that this is the level going to the player and an additional colour - aquamarine has been added to distinguish between gains that are border-line too low.
 
-UI Changes
-Collapsible sections with localStorage persistence for Presets & Files, Signal, Equalizer, and Import Filters
-ReplayGain controls added to the Signal section including enable toggle, fixed fallback gain, and Spotify gain offset
-Crossfeed selector added to the Signal section
-FIR Strength slider added to the Presets & Files section
-LED clipping indicators in the Signal section header showing Red/Amber/Green/Blue status for the last 10 tracks
-CSS reorganised into 14 logical sections, fixing several specificity conflicts and table layout issues
-All UI strings externalised to the strings file for consistency and future localisation
-Redundant legacy strings removed from strings.txt
+## UI Changes
+* Collapsible sections with localStorage persistence for Presets & Files, Signal, Equalizer, and Import Filters
+* ReplayGain controls added to the Signal section including enable toggle, fixed fallback gain, and Spotify gain offset
+* Crossfeed selector added to the Signal section
+* FIR Strength slider added to the Presets & Files section
+* LED clipping indicators in the Signal section header showing Red/Amber/Green/Aquamarine/Blue status for the last 10 tracks
+* CSS reorganised into 14 logical sections, fixing several specificity conflicts and table layout issues
+* All UI strings externalised to the strings file for consistency and future localisation
+* Redundant legacy strings removed from strings.txt
 
 # Release Notes — v0.1.50
 
