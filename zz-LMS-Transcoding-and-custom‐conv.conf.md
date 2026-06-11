@@ -76,7 +76,8 @@ Once an abstract path matches via the rules above, LMS performs runtime capabili
 1. **Binary Path Validation:** The `[bin]` references declared inside the selected string (e.g., `flac`, `faad`, `sox`) are tested against known paths checked by `Slim::Utils::OSDetect->initSearchPath`. If the binary does not exist on the host system or lacks execute permissions, the rule drops out of the active matrix immediately.
 2. **Player Capabilities Check:** LMS evaluates the destination player's natively supported capabilities (e.g., direct decoding capabilities, maximum sample rates, or bit depths). If the rule's target format cannot be handled natively by the destination hardware, the chain falls back down to the next available lower-priority conversion track.
 
-# I have been loading a custom-convert. conf as part of my plugin. What I have found is that there are 2 load events. 1 as described the conversion tables are loaded, 2 as a player connects a player specific conversion entries are added. Typically this adds a new entry with the player I'd, and a numeric extension. 
+# Player Events 
+_I have been loading a custom-convert. conf as part of my plugin. What I have found is that there are 2 load events. 1 as described the conversion tables are loaded, 2 as a player connects a player specific conversion entries are added. Typically this adds a new entry with the player I'd, and a numeric extension. 
 
 That is correct. The behavior you are observing with that numeric extension (e.g., `flc-flc-squeezelite-00:04:20...` or `flc-pcm-squeezelite-1`) is the result of LMS dynamically generating **player-specific capability blocks** at runtime.
 
