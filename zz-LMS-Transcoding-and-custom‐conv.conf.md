@@ -178,7 +178,7 @@ Slim::Player::TranscodingHelper::registerProxyFormat('alac', 'pcm');
 This explicitly forces LMS to look at your transcoding helper pipeline instead of assuming a native pass-through to the player is the most efficient path.
 
 # Proxy Formats
-_So to be safe I should register a proxy format for every format that I want to be converted to flc or mp3. Are the labels the same as the codes in the custom-convert. Conf. Eg flc for flac?
+_So to be safe I should register a proxy format for every format that I want to be converted to flc or mp3. Are the labels the same as the codes in the custom-convert. Conf. Eg flc for flac?_
 
 es, exactly. The format labels used in the Perl code are the exact same short, lower-case tokens used in the first column (the source format) of your `custom-convert.conf`.
 
