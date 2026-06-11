@@ -77,7 +77,7 @@ Once an abstract path matches via the rules above, LMS performs runtime capabili
 2. **Player Capabilities Check:** LMS evaluates the destination player's natively supported capabilities (e.g., direct decoding capabilities, maximum sample rates, or bit depths). If the rule's target format cannot be handled natively by the destination hardware, the chain falls back down to the next available lower-priority conversion track.
 
 # Player Events 
-_I have been loading a custom-convert. conf as part of my plugin. What I have found is that there are 2 load events. 1 as described the conversion tables are loaded, 2 as a player connects a player specific conversion entries are added. Typically this adds a new entry with the player I'd, and a numeric extension. 
+_I have been loading a custom-convert. conf as part of my plugin. What I have found is that there are 2 load events. 1 as described the conversion tables are loaded, 2 as a player connects a player specific conversion entries are added. Typically this adds a new entry with the player I'd, and a numeric extension. _
 
 That is correct. The behavior you are observing with that numeric extension (e.g., `flc-flc-squeezelite-00:04:20...` or `flc-pcm-squeezelite-1`) is the result of LMS dynamically generating **player-specific capability blocks** at runtime.
 
@@ -125,7 +125,7 @@ This architecture means your custom transcoding rules undergo a secondary filter
 * **The "Last Match Wins" Resolution:** When a stream is actually requested, LMS looks at the player-specific table entries *first* because they are more specific than the global wildcard (`*`) entries. If your plugin relies on overriding an existing format translation, ensure your `custom-convert.conf` lines accurately match the capability flags the target player is reporting during this second phase, otherwise LMS will fall back to its own dynamically generated default chain for that numeric ID.
 
 # Native Prioritisation
-_I noticed that most of my conversion entries won the player priority test but some were lower than popular native formats like apple alac, but not apple lossless alac which my entry won. Why would that be?
+_I noticed that most of my conversion entries won the player priority test but some were lower than popular native formats like apple alac, but not apple lossless alac which my entry won. Why would that be?_
 
 The discrepancy you are seeing—where your custom entry easily overrides "Apple Lossless" but struggles or loses against "Apple ALAC"—comes down to a crucial distinction in how Lyrion Music Server treats file extensions versus underlying player capabilities.
 
@@ -379,7 +379,7 @@ sub _squeeze_dsp_capabilities_filter {
 3.  **Flawless Victory:** When LMS builds the numeric execution string (e.g., `flc-flc-squeezelite-1`), it sees no native match, drops straight to your `custom-convert.conf` entry, and executes your plugin's transcoding command perfectly. No restarts required.
 
 # Documentation 
-_Where is this documented?
+_Where is this documented?_
 
 Like most of the inner workings of Lyrion Music Server (and Logitech Media Server before it), these specific hooks and their execution logic are **not officially documented** in any public developer wiki or API manual.
 
@@ -466,7 +466,8 @@ Because Spotty streams are initiated dynamically via remote URLs, when the playe
 
 If you have already applied the **Capability Stripping Filter** from the previous blueprint to remove native `flc` support, LMS will be forced to look for a transcoding pipeline for the player. By registering the proxy format for `spt`, you guarantee that LMS bypasses any direct socket-passthrough assumptions and routes the stream through your customized `spt flc` pipeline entry.
 
-# I am supporting flc and mp3 outputs. So if a user wants a player to use the mp3 conversion vs flc how do I setup the player to do this. Do I add flc as an unsupported format?
+# mp3 Prioritisation
+_I am supporting flc and mp3 outputs. So if a user wants a player to use the mp3 conversion vs flc how do I setup the player to do this. Do I add flc as an unsupported format?_
 
 Yes, exactly. To force a player to use the `mp3` transcoding path instead of `flc`, you must dynamically mark `flc` as an unsupported format for that specific player.
 
