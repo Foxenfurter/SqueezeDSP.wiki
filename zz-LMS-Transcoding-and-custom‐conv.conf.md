@@ -406,7 +406,7 @@ This hook is also located inside **`Slim/Player/TranscodingHelper.pm`**.
 Because there is no formal manual for this layer, the safest way to track changes or verify arguments is to browse the official repository directly on GitHub at **`LMS-Community/slimserver`** and inspect `Slim/Player/TranscodingHelper.pm`.
 
 # Other plugin formats like spotty
-_What about other plugin formats like spotty, this adds a source spt and default entries for flc output. I override this.
+_What about other plugin formats like spotty, this adds a source spt and default entries for flc output. I override this._
 
 The Spotty plugin introduces a specialized virtual format token, `spt`, to represent the raw Spotify audio stream data. Because `spt` is not a standard audio container, it relies entirely on helper software (specifically the `spotty` binary backend) to request, decrypt, and pipe the stream into a transcode target like `flc` or `pcm`.
 
